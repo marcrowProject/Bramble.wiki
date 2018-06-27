@@ -1,0 +1,24 @@
+# Présentation
+
+On peut décomposer les fonctionnalités en trois grandes catégories : 
+* Récupération de données
+* Protection des données
+* Attaque réseau
+
+Ces fonctionnalités vous donnes des solutions clefs en main pour comprendre le hacking, ses dangers et s'en protéger.
+
+# Fonctionnalités
+
+## Récupération de données
+
+1. L'outil _key cloner_ intégré à Bramble vous permet de copier le contenu d'un périphérique de stockage USB en allant directement chercher tout les types de fichiers voulu (PDF, images, word, powerpoint). Outil qui devient redoutable couplé à la portabilité de Bramble. Vous comprendrez rapidement l'importance de ne pas laisser ses clés USB trainés.
+
+2. Dans la rubrique _forensic_ se trouve une fonctionnalité permettant de récupérer des fichiers supprimés sur des périphériques de stockages externe(clé USB, disque dur externe). Vous vous rendrez compte de toutes les données sensible que vous pensez supprimées mais qui reste encore accessible. Comme pour le _key cloner_ l'outil permet de sélectionner le(s) type(s) de fichier à récupérer.
+
+## Protection des données
+
+Si nous avons remarqué des risques potentiels pour nos données ci-dessus il existe des solutions efficaces pour se protéger.
+
+1. Un outil permettant de crypter vos fichiers est mis à disposition. Ainsi si une personne mal intentionné s'en empare il ne pourra pas les exploiter.
+
+2. Seulement vous avez bien compris qu'avec des boutons oui / non / stop il n'est pas évident d'avoir un mot de passe solide. Et la faille d'un fichier crypter est souvent un mot de passe. Intervient alors une fonctionnalité permettant de générer un mot de passe unique à partir d'un fichier(votre meilleur selfie par exemple). Ce selfie deviendrait alors votre clef pour décrypter vos fichiers ou pourrait générer un mot de passe pour remplacer vos ancien mot de passe en ligne.

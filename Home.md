@@ -1,3 +1,2 @@
-# Home
-Welcome to the Bramble wiki!
+Welcome to the Bramble wiki!\n
 Bienvenue sur le wiki Bramble! 

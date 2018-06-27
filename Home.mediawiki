@@ -1,2 +1,3 @@
-Welcome to the Bramble wiki! <br />
-Bienvenue sur le wiki Bramble! <br />
+Welcome to the Bramble wiki! 
+
+Bienvenue sur le wiki Bramble! [[Wiki Français|Home-(FR)]]

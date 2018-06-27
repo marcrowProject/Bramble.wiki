@@ -22,3 +22,5 @@ Si nous avons remarqué des risques potentiels pour nos données ci-dessus il ex
 1. Un outil permettant de crypter vos fichiers est mis à disposition. Ainsi si une personne mal intentionné s'en empare il ne pourra pas les exploiter.
 
 2. Seulement vous avez bien compris qu'avec des boutons oui / non / stop il n'est pas évident d'avoir un mot de passe solide. Et la faille d'un fichier crypter est souvent un mot de passe. Intervient alors une fonctionnalité permettant de générer un mot de passe unique à partir d'un fichier(votre meilleur selfie par exemple). Ce selfie deviendrait alors votre clef pour décrypter vos fichiers ou pourrait générer un mot de passe pour remplacer vos ancien mot de passe en ligne.
+
+3. Protection supplémentaire, la _stéganographie_. L'art de cacher un fichier dans une image tout en ne dégradant quasiment pas la qualité de l'image. Complètement invisible à l’œil nu cet outil est d'une redoutable efficacité pour protéger ses données.

@@ -24,3 +24,11 @@ Si nous avons remarqué des risques potentiels pour nos données ci-dessus il ex
 2. Seulement vous avez bien compris qu'avec des boutons oui / non / stop il n'est pas évident d'avoir un mot de passe solide. Et la faille d'un fichier crypter est souvent un mot de passe. Intervient alors une fonctionnalité permettant de générer un mot de passe unique à partir d'un fichier(votre meilleur selfie par exemple). Ce selfie deviendrait alors votre clef pour décrypter vos fichiers ou pourrait générer un mot de passe pour remplacer vos ancien mot de passe en ligne.
 
 3. Protection supplémentaire, la _stéganographie_. L'art de cacher un fichier dans une image tout en ne dégradant quasiment pas la qualité de l'image. Complètement invisible à l’œil nu cet outil est d'une redoutable efficacité pour protéger ses données.
+
+## Attaque réseau
+
+Différent types d'attaque réseau existent. Les principales utilisés ici sont le [_sniffing_](https://fr.wikipedia.org/wiki/Analyseur_de_paquets), les attaques [_DOS_ ](https://fr.wikipedia.org/wiki/Attaque_par_d%C3%A9ni_de_service)(Denial of Service) et le [_phishing_](https://fr.wikipedia.org/wiki/Hame%C3%A7onnage). 
+
+1. Vous voulez savoir quels sont les sites visités par les appareils connectés sur le réseau, parce que par exemple vous vous souciez de ce que font vos enfant sur le net. Bramble vous permet de récupérer ce genre d'information sans avoir à manipuler le PC de votre enfant et ce dernier ne pourra donc pas s'en rendre compte.
+
+2. Par contre le type d'attaque précédente peut être détecter par un administrateur réseau compétent... Ou par un utilisateur Bramble qui aurait lancé l'outil de détection inclue dans BrambleS.

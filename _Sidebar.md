@@ -6,3 +6,4 @@
 - [[Accueil|Home-(FR)]]
 - [[Fonctionnalités|Features-(FR)]]
 - [[Mise en garde|Admonition-(FR)]]
+- [[Nouvelles fonctionnalités|New features-(FR)]]

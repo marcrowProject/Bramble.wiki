@@ -1,21 +1,23 @@
 # Présentation
 
 On peut décomposer les fonctionnalités en trois grandes catégories : 
-* Récupération de données
-* Protection des données
-* Attaque réseau
+* [Récupération de données](#data1)
+* [Protection des données](#data2)
+* [Attaque réseau](#network)
 
 Ces fonctionnalités vous donnes des solutions clefs en main pour comprendre le hacking, ses dangers et s'en protéger.
 
+[D'autres fonctionnalités](#others) sont mises à votre disposition. N'hésitez pas à proposer [les votres](#idea).
+
 # Fonctionnalités
 
-## Récupération de données
+## <a name='data1'></a>Récupération de données
 
 1. L'outil _key cloner_ intégré à Bramble vous permet de copier le contenu d'un périphérique de stockage USB en allant directement chercher tout les types de fichiers voulus (PDF, images, word, powerpoint). Outil qui devient redoutable couplé à la portabilité de Bramble. Vous comprendrez rapidement l'importance de ne pas laisser ses clés USB trainées.
 
 2. Dans la rubrique _forensic_ se trouve une fonctionnalité permettant de récupérer des fichiers supprimés sur des périphériques de stockages externes(clé USB, disque dur externe). Vous vous rendrez compte de toutes les données sensibles que vous pensez supprimées mais qui reste encore accessibles. Comme pour le _key cloner_ l'outil permet de sélectionner le(s) type(s) de fichier à récupérer.
 
-## Protection des données
+## <a name='data2'></a>Protection des données
 
 Si nous avons remarqué des risques potentiels pour nos données ci-dessus il existe des solutions efficaces pour se protéger.
 
@@ -25,7 +27,7 @@ Si nous avons remarqué des risques potentiels pour nos données ci-dessus il ex
 
 3. Protection supplémentaire, la [_stéganographie_](https://fr.wikipedia.org/wiki/St%C3%A9ganographie). L'art de cacher un fichier dans une image tout en ne dégradant quasiment pas la qualité de l'image. Complètement invisible à l’œil nu, cet outil est d'une redoutable efficacité pour protéger ses données. Effectivement, il devient impossible pour un utlisateur lambda de découvrir vos fichiers cachés et cela rends la tâche ardue pour un potentiel hacker.
 
-## Attaque réseau
+## <a name='network'></a>Attaque réseau
 
 Différent types d'attaques réseau existent. Les principales utilisées ici sont le [_sniffing_](https://fr.wikipedia.org/wiki/Analyseur_de_paquets), les attaques [_DOS_ ](https://fr.wikipedia.org/wiki/Attaque_par_d%C3%A9ni_de_service)(Denial of Service) et le [_phishing_](https://fr.wikipedia.org/wiki/Hame%C3%A7onnage). Attention, pour rester dans le cadre de la loi vous devez utiliser ces outils uniquement sur votre réseau et vos propres machines. Dans le cas contraire nous ne nous tenons aucunement responsable de votre utilisation de BrambleS
 
@@ -37,7 +39,7 @@ Différent types d'attaques réseau existent. Les principales utilisées ici son
 
 4. Bramble n'est pas suffisamment puissant pour cracker des wifi par [_bruteforce_](https://fr.wikipedia.org/wiki/Attaque_par_force_brute). De plus ce type d'attaque peut prendre un temps infini s'il est mal préparé. C'est pour cela que nous avons choisi d'utiliser une attaque pour piéger le possesseur de la box. Pour cette attaque il vous faudra une carte réseau supplémentaire compatible avec l'injection de paquets. Le principe est simple. On bloque l'accès de la box wifi. On crée un deuxième point d'accès avec le même nom que la box. L'utilisateur n'ayant plus accès à internet va se connecter à notre point d'accès. Une page "officiel"  de la box va s'ouvrir lui demandant la clé wpa pour des raisons de sécurité. L'utilisateur rentre la clé et c'est gagné vous avez la clé pour vous connecter à sa box. Cette outil est une version de [***Fluxion***](https://github.com/FluxionNetwork/fluxion) adaptée pour Bramble.
 
-## Autres fonctionnalités
+## <a name='others'></a>Autres fonctionnalités
 
 BrambleS mets à disposition d'autres petits outils qui peuvent vous servir. Notamment, un scanner réseau pour savoir qui est connecté à votre réseau et ainsi pouvoir détecter d'éventuels intrus, mais aussi un bruteforce ssh (je vous invite à lire le premier paragraphe de ce [site](https://www.notarobot.fr/2011/04/27/le-bruteforce-sur-ssh/) si vous ne connaissez pas) qui va tenter tout les mots de passe par défauts connus et les mots de passe les plus utilisés.
 
@@ -49,7 +51,7 @@ Gaucher? nous avons pensé à vous il est possible de passer les boutons à gauc
 
 Enfin si vous avez peur d'être débordé par toutes ces fonctionnalités, rassurez-vous, nous ne vous avons pas oublié. Il est possible de passer le menu en mode _light_ et il ne vous seras proposer que les fonctionnalités les plus triviales.
 
-## Une idée de fonctionnalité ?
+## <a name='idea'></a>Une idée de fonctionnalité ?
 
 Si vous avez de nouvelles idées de fonctionnalités essayer de les développer par vous même cela vous fera énormément progresser. Vous pourrez par la suite les partager pour faire à votre tour progresser les autres. Je vous invites à regarder la rubrique à cet effet si cela vous intéresse.
 

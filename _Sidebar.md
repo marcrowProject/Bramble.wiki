@@ -5,3 +5,4 @@
 **Français**
 - [[Accueil|Home-(FR)]]
 - [[Fonctionnalités|Features-(FR)]]
+- [[Mise en garde|Admonition-(FR)]]

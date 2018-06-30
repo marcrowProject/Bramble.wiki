@@ -36,7 +36,7 @@ Different types of network attacks exist. The main ones used here are sniffing, 
 
 2. However the previous type of attack can be detected by a competent network administrator... Or by a Bramble user who launched the detection tool included in BrambleS.
 
-3. Bramble uses two types of wifi jamming. The first will allow you to jam a wifi network without having to be connected. However, to use it you will need an additional network card supporting the injection. The second type of wifi jamming will not require an additional network card but to be connected to the target network. In both cases you can target a particular user (convenient for blocking your child's computer after midnight for example) or the entire network. In reality this tool does not physically jam the network (strictly prohibited in most countries) the first Bramble attack loops to disconnect computers from the target network and the second attack simply blocks network traffic.
+3. Bramble uses two types of wifi jamming. The first will allow you to jam a wifi network without having to be connected. However, to use it you will need an additional network card supporting the injection. The second type of wifi jamming will not require an additional network card but it need to be connected to the target network. In both cases you can target a particular user (convenient for blocking your child's computer after midnight for example) or the entire network. In reality this tool does not physically jam the network (strictly prohibited in most countries) the first Bramble attack loops to disconnect computers from the target network and the second attack simply blocks network traffic.
 
 4. Bramble is not powerful enough to crack wifi by bruteforce. Moreover this type of attack be endless if it is poorly prepared. That's why we chose to use an attack to trap the box owner. For this attack you will need an additional network card compatible with packet injection. The concept is simple. We're blocking access to the access point. We create a second access point with the same name as the box. The user who no longer has Internet access will connect to our access point. An "official" page of the box will open asking for the wpa key for security reasons. The user inserts the key and you have the key to connect to his box. This tool is a version of Fluxion adapted for Bramble.
 
@@ -46,7 +46,7 @@ BrambleS provides other small tools that you can use. In particular, a network s
 
 Bramble can be remotely controlled by a computer (currently connected to the same network) and use all BrambleS features from this PC.
 
-Like Bramble is based on a raspberry pi we have given you access to the whole linux environment. So you can use Bramble as a mini computer (web, free office...).
+Like Bramble is based on a raspberry pi we have given you access to the whole linux environment. So you can use Bramble as a mini computer (web, open office...).
 
 Left-handed? we thought of you it is possible to switch the buttons to the left . Moreover it is possible to connect your Bramble on an HDMI screen.
 

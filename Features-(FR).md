@@ -5,7 +5,7 @@ On peut décomposer les fonctionnalités en trois grandes catégories :
 * [Protection des données](#data2)
 * [Attaque réseau](#network)
 
-Ces fonctionnalités vous donnes des solutions clefs en main pour comprendre le hacking, ses dangers et s'en protéger.
+Ces fonctionnalités vous donnes des solutions, clefs en main, pour comprendre le hacking, ses dangers et s'en protéger.
 
 [D'autres fonctionnalités](#others) sont mises à votre disposition. N'hésitez pas à proposer [les votres](#idea).
 
@@ -21,7 +21,7 @@ Ces fonctionnalités vous donnes des solutions clefs en main pour comprendre le 
 
 Si nous avons remarqué des risques potentiels pour nos données ci-dessus il existe des solutions efficaces pour se protéger.
 
-1. Un outil permettant de crypter vos fichiers est mis à disposition. Ainsi si une personne mal intentionnée s'en empare il ne pourra pas les exploiter.
+1. Un outil permettant de crypter vos fichiers est mis à disposition. Ainsi si une personne mal intentionnée s'en empare, il ne pourra pas les exploiter.
 
 2. Seulement vous avez bien compris qu'avec des boutons oui / non / stop il n'est pas évident d'avoir un mot de passe solide. Et la faille d'un fichier crypter est souvent un mot de passe trop faible. Intervient alors une fonctionnalité permettant de générer un mot de passe unique à partir d'un fichier(votre meilleur selfie par exemple). Ce selfie deviendrait alors votre clef pour décrypter vos fichiers ou pour générer un mot de passe complexe pour remplacer vos ancien mots de passe en ligne.
 

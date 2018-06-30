@@ -8,7 +8,7 @@ The functionalities can be broken down into three broad categories:
 
 These features give you turnkey solutions to understand hacking, its dangers and protect yourself.
 
-[Other functionalities](#others) are at your disposal. Feel free to [offer yours](#idea).
+[Other functionalities](#others) are at your disposal. Feel free to [submit yours](#idea).
 
 # Features
 

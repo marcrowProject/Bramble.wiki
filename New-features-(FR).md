@@ -8,7 +8,7 @@
 # <a name='update'></a>Mettre à jour Bramble
 Pour mettre à jour Bramble rien de plus simple il vous suffit d'aller dans _settings_ et de sélectionner _update_. Ensuite laissez-vous guider. Veillez à verifier s'il ne s'affiche pas de message d'erreurs lors de la mise à jour. Les erreurs les plus courantes sont : 
 
-***1. Aucune connexion internet*** : Pour vérifier Votre connection, branchez un clavier sur votre bramble. Faîtes ALT+F11 la fenêtre devrait se rétrécir. Un logo wifi doit apparaître en haut à droite. Si c'est le cas et que vous avez plusieurs barre de réseau el soucis ne provient pas de là. Cependant si vous trouvez un logo avec deux flèches opposées barré vous n'êtes pas connecté à internet. Essayer de redémarrer votre appareil. Si le problème persiste vérifiez que vous êtes bien à porter d'un réseau wifi.
+***1. Aucune connexion internet*** : Pour vérifier Votre connection, branchez un clavier sur votre bramble. Faîtes ALT+F11 la fenêtre devrait se rétrécir. Un logo wifi doit apparaître en haut à droite. Si c'est le cas et que vous avez plusieurs barre de réseau le soucis ne provient pas de là. Cependant si vous trouvez un logo avec deux flèches opposées barré vous n'êtes pas connecté à internet. Essayer de redémarrer votre appareil. Si le problème persiste vérifiez que vous êtes bien à porter d'un réseau wifi.
 
 ***2. Vous avez effectué des modifications que vous n'avez pas enregistré*** : Vous avez modifié des fichiers de configurations, ou même du code. Mais vous n'avez pas signalé à git que vous voulez garder ou non vos modifications. Git devrait vous notifier tous les fichiers modifiés. Il vous suffit donc dans un terminal de faire : 
 `cd ~/Desktop/Bramble` puis `git commit -a -m "mon message de modification"`

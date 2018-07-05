@@ -1,6 +1,7 @@
 - [Mettre à jour Bramble](#update)
 - [Ajouter une fonctionnalité](#addAFeature)
     - [Ajouter sa propre fonctionnalité](#addYourFeature)
+    - [Ajouter sa propre catégorie](#addYourRubric)
     - [Ajouter une fonctionnalité optionnelle](#addAnOptionalFeature)
 - [Partager sa nouvelle fonctionnalité](#share)
 
@@ -18,6 +19,64 @@ Pour mettre à jour Bramble rien de plus simple il vous suffit d'aller dans _set
 
 # <a name='addAFeature'></a>Ajouter une fonctionnalité 
 ## <a name='addYourFeature'></a>Ajouter sa propre fonctionnalité
-Vous avez développé une nouvelle fonctionnalité et vous voulez l'ajouter au menu Bramble? Aller dans le répertoire de la catégorie dans lequel vous souhaitez placer votre fonctionnalité. allé dans le répertoire `conf` et modifié `menu.txt` 
+Vous avez développé une nouvelle fonctionnalité et vous voulez l'ajouter au menu Bramble?
+
+Je vous propose un petit exemple pour vous montrer comment faire. Je vais rajouter une fonctionnalité de brouillage qui détecte automatiquement les caméras wifi pour brouiller uniquement les caméras du réseau (Ceci est un exemple cette fonctionnalité ne figurera pas dans les fonctionnalités de Bramble). 
+
+Pour commencer je vais dans le répertoire de la catégorie dans lequel je souhaite placer ma fonctionnalité (ici "wifiJammer"). Il y a deux possibilités : 1. mon code est en C++ ou bash 2. mon code est en python ou autre langage qui nécessite l'appelle d'un interpréteur pour l’exécution.
+
+#### 1. mon code est en C++ ou bash
+
+Je vais maintenant dans le répertoire `conf` et j'ouvre le fichier `menu.txt`. <br/>
+J'ajoute  la ligne : 
+`<name="numéro_fonctionnalité nom_fonctionnalité" src="./nom_executable paramètre"`
+* Si j'ai ajouter ma fonctionnalité directement dans `wifiJammer/src/wifiJammer.cpp` accessible avec le paramètre -c<br/>
+`<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">` 
+* Si j'ai ajouté ma fonctionnalité dans un nouveau fichier, dans ce cas je n'oublie pas de configurer le Makefile, puis je fais :  
+`<name=" 4 jamm only camera" src="./jammCamera" path="repertoireFonctionnalité/jammCamera">` 
+
+
+#### 2. mon code est en python ou autre langage qui nécessite l'appelle d'un interpréteur pour l’exécution.
+
+J'ouvre src puis je cherche un fichier nommé nom_catégorie.cpp, je trouve wifiJammer.cpp. Celui-ci contient : 
+```
+#include "wifiJammer.h"
+
+int main(int argc, char ** argv)
+{
+    int strt=0;
+    printf ("\33[H\33[2J");
+    if(argc<2) {
+        std::map<std::string,std::string> menu;
+        strt=loadMenu(menu,"wifiJammer/conf/menu.txt");
+        if(strt==-2) {
+            printf ("\33[H\33[2J");
+            strt=loadMenu(menu,"conf/menu.txt");
+            if(strt==-2) return -2;
+        }
+        displayMenu(menu);
+        return 0;
+    }
+
+    if (strcmp(argv[1],"-d")==0) {
+      char *arg[]= { "sudo", "python", "./python/arpSpoofer.py", "-d", NULL };
+      launch(arg,"/usr/bin/sudo");
+    }
+
+}
+```
+Le bloc `if(argc<2) {...}` permet de lancer le menu de la catégorie cela ne nous intéresse pas pour le moment. La seconde condition permet de lancer le Spoofer ARP. Je veux aussi lancer ma fonctionnalité donc je m'inspire de ce bloc de condition.
+J'ajoute donc à la fin du fichier wifiJammer.cpp les lignes suivantes : 
+```
+    if (strcmp(argv[1],"-c")==0) {
+      char *arg[]= { "sudo", "python", "./python/jammCamera.py", NULL };
+      launch(arg,"/usr/bin/sudo");
+    }
+```
+Maintenant il me suffit de rajouter dans `wifiJammer/conf/menu.txt` : 
+`<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">` 
+
+
+## <a name='addYourRubric'></a>Ajouter sa propre catégorie
 ## <a name='addAnOptionalFeature'></a>Ajouter une fonctionnalité optionnelle
 # <a name='share'></a>Partager sa nouvelle fonctionnalité

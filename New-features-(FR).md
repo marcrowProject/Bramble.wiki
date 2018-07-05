@@ -1,7 +1,7 @@
 - [Mettre à jour Bramble](#update)
 - [Ajouter une fonctionnalité](#addAFeature)
-    - [Ajouter sa propre fonctionnalité](#addYourFeature)
     - [Ajouter sa propre catégorie](#addYourRubric)
+    - [Ajouter sa propre fonctionnalité](#addYourFeature)
     - [Ajouter une fonctionnalité optionnelle](#addAnOptionalFeature)
 - [Partager sa nouvelle fonctionnalité](#share)
 
@@ -18,6 +18,137 @@ Pour mettre à jour Bramble rien de plus simple il vous suffit d'aller dans _set
 ***4. Aucun de ces problèmes ne vous concernent ?*** : communiquez nous votre problème dans la rubrique [_issues_](https://github.com/marcrowProject/Bramble/issues) de ce site.
 
 # <a name='addAFeature'></a>Ajouter une fonctionnalité 
+## <a name='addYourRubric'></a>Ajouter sa propre catégorie
+Vous avez des idées de fonctionnalités mais elles ne correspondent à aucune rubrique existante. Nous allons voir comment rapidement ajouter sa propre catégorie. Je vais vous montrer comment faire cela à travers un exemple en ajoutant la rubrique _bluetoothAttack_
+
+Je crée dans le répertoire Bramble un répertoire bluetoothAttack. Dans ce nouveau répertoire j'en crée deux autres : src et conf. Dans conf je crée le fichier menu.txt : 
+```
+<name="~Help" src="/conf/help.txt">
+<name="~exit" src="">
+```
+Toujours dans conf je crée help.txt dans lequel j'écris tous mes conseils et toutes informations permettant de mieux comprendre les fonctionnalités que je vais ajouter.
+
+Dans le répertoire src tout juste créé j'ajoute bluetoothAttack.cpp : 
+```
+#include "bluetoothAttack.h" //header que l'on va créer
+
+int main(int argc, char ** argv)
+{
+    int strt=0;
+    printf ("\33[H\33[2J");
+    if(argc<2) {
+        std::map<std::string,std::string> menu;
+        strt=loadMenu(menu,bluetoothAttack/conf/menu.txt"); //je mets le chemin vers le menu précédemment créé
+        if(strt==-2) {
+            printf ("\33[H\33[2J");
+            strt=loadMenu(menu,"conf/menu.txt");
+            if(strt==-2) return -2;
+        }
+        displayMenu(menu);
+        return 0;
+    }
+}
+```
+Toujours dans src j'ajoute bluetoothAttack.h :
+```
+#ifndef BLUETOOTH_H 
+#define BLUETOOTH_H
+
+#include "../../src/tools.h"
+#include "../../src/crypt.h"
+#include <iostream>
+#include <map>
+
+#endif
+```
+Tout le code ce trouvera désormais dans src.<br/>
+Je retourne dans le répertoire  bluetoothAttack. Je crée le fichier Makefile tel que
+```
+CC=g++
+CFLAGS=-g -c -Wall -Wextra -ansi -std=c++11 -Wno-unused-parameter -Wno-unused-function
+LDFLAGS= -g
+SOURCES=src/bluetoothAttack.cpp ../src/tools.cpp ../src/crypt.cpp #j'ajoute mon .cpp
+OBJECTS=$(SOURCES:.cpp=.o)
+#Crée les dépendances avec les .h si un .h modifié on refait le make
+DEPS=$(SOURCES:.cpp=.d)
+EXECUTABLE=bluetoothAttack #je donne le nom du futur éxécutable
+
+all: $(SOURCES) $(EXECUTABLE)
+
+$(EXECUTABLE): $(OBJECTS)
+	$(CC) $(LDFLAGS) $(OBJECTS) -o $@
+
+%.o: %.cpp
+	$(CC) $(CFLAGS) $< -o $@
+
+#Crée les dépendances avec les .h si un .h modifié on refait le make
+%.d: %.cpp
+	$(CC) -MM -MD $(CFLAGS) $< -o $@
+clean:
+	rm -f bluetoothAttack src/*.o src/*.d src/*~ *~ #je m'assure de rajouter l'éxécutable ici
+
+
+#Crée les dépendances avec les .h si un .h modifié on refait le make
+-include $(DEPS)
+```
+Voila on a fini créer la nouvelle rubrique, maintenant il faut la faire connaître à Bramble et l'ajouter dans le menu principal.
+Pour cela je retourne dans le répertoire Bramble et j'édite le fichier Makefile : 
+```
+[...]
+# if you add your own script add DIR.. and add it to $(EXEc) and clean instruction
+DIR=steganography
+DIR2=vacuum
+DIR3=tools
+DIR4=cryptography
+DIR5=option
+DIR6=wifiJammer
+DIR7=forensic
+DIR8=bruteforce
+DIR9=sniffer
+DIR10=evilTwin
+DIR11=bluetoothAttack #j'ajoute mon répertoire
+
+[...]
+
+$(EXEC) :
+	@(cd $(DIR) && $(MAKE))
+	@(cd $(DIR2) && $(MAKE))
+	@(cd $(DIR3) && $(MAKE))
+	@(cd $(DIR4) && $(MAKE))
+	@(cd $(DIR5) && $(MAKE))
+	@(cd $(DIR6) && $(MAKE))
+	@(cd $(DIR7) && $(MAKE))
+	@(cd $(DIR8) && $(MAKE))
+	@(cd $(DIR9) && $(MAKE))
+	@(cd $(DIR10) && $(MAKE))
+        @(cd $(DIR11) && $(MAKE)) #je rajoute cette ligne pour appeler le Makefile de bluetoothAttack
+	mkdir -p result/scanNetwork
+	mkdir -p result/clone
+
+[...]
+
+clean:
+	rm -f bramble src/*.o src/*.d src/*~ *~ python/*.pyc python/utils/*.pyc
+	@(cd $(DIR) && $(MAKE) $@)
+	@(cd $(DIR2) && $(MAKE) $@)
+	@(cd $(DIR3) && $(MAKE) $@)
+	@(cd $(DIR4) && $(MAKE) $@)
+	@(cd $(DIR5) && $(MAKE) $@)
+	@(cd $(DIR6) && $(MAKE) $@)
+	@(cd $(DIR7) && $(MAKE) $@)
+	@(cd $(DIR8) && $(MAKE) $@)
+	@(cd $(DIR9) && $(MAKE) $@)
+	@(cd $(DIR10) && $(MAKE) $@)
+        @(cd $(DIR11) && $(MAKE) $@)  #idem ici
+
+[..]
+```
+Pour finir on édite conf/menu.txt qui est le menu d'accueil en ajoutant : 
+```
+<name="11 bluetooth attack" src="./bluetoothAttack" path="bluetoothAttack/bluetoothAttack">
+```
+_Veillez à ne pas laisser de lignes vide à la fin du fichier._<br/>
+Et voila! Maintenant votre nouvelle rubrique est créée. Pour ajouter une nouvelle fonctionnalité consultez le paragraphe suivant.
 ## <a name='addYourFeature'></a>Ajouter sa propre fonctionnalité
 Vous avez développé une nouvelle fonctionnalité et vous voulez l'ajouter au menu Bramble?
 
@@ -28,6 +159,7 @@ Pour commencer je vais dans le répertoire de la catégorie dans lequel je souha
 #### 1. mon code est en C++ ou bash
 
 Je vais maintenant dans le répertoire `conf` et j'ouvre le fichier `menu.txt`. <br/>
+_Veillez à ne pas laisser de lignes vide à la fin du fichier._<br/>
 J'ajoute  la ligne : 
 `<name="numéro_fonctionnalité nom_fonctionnalité" src="./nom_executable paramètre"`
 * Si j'ai ajouter ma fonctionnalité directement dans `wifiJammer/src/wifiJammer.cpp` accessible avec le paramètre -c<br/>
@@ -74,9 +206,8 @@ J'ajoute donc à la fin du fichier wifiJammer.cpp les lignes suivantes :
     }
 ```
 Maintenant il me suffit de rajouter dans `wifiJammer/conf/menu.txt` : 
-`<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">` 
+`<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">`<br/>
+_Veillez à ne pas laisser de lignes vide à la fin du fichier._<br/>
 
-
-## <a name='addYourRubric'></a>Ajouter sa propre catégorie
 ## <a name='addAnOptionalFeature'></a>Ajouter une fonctionnalité optionnelle
 # <a name='share'></a>Partager sa nouvelle fonctionnalité

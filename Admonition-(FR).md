@@ -14,4 +14,4 @@ Pour éteindre l'appareil, dans le menu principale utilisez _leave Bramble_ puis
 Il est grandement recommandé de débrancher en toute sécurité votre clef usb en utilisant l'option présente dans _tools_. Si vous ne le faites pas vous risquerez d'endommager votre clé.
 
 ### Chaleur et humidité
-Il est fortement déconseillé de mettre Bramble en contact avec de l'eau ou de fortes chaleurs.
+Tenir )à l'écart Bramble de l'humidité et des fortes chaleurs.

@@ -22,14 +22,14 @@ Pour mettre à jour Bramble rien de plus simple il vous suffit d'aller dans _set
 Vous avez des idées de fonctionnalités mais elles ne correspondent à aucune rubrique existante. Nous allons voir comment rapidement ajouter sa propre catégorie. Je vais vous montrer comment faire cela à travers un exemple en ajoutant la rubrique _bluetoothAttack_
 
 Je crée dans le répertoire Bramble un répertoire bluetoothAttack. Dans ce nouveau répertoire j'en crée deux autres : src et conf. Dans conf je crée le fichier menu.txt : 
-```
+```xml
 <name="~Help" src="/conf/help.txt">
 <name="~exit" src="">
 ```
 Toujours dans conf je crée help.txt dans lequel j'écris tous mes conseils et toutes informations permettant de mieux comprendre les fonctionnalités que je vais ajouter.
 
 Dans le répertoire src tout juste créé j'ajoute bluetoothAttack.cpp : 
-```
+```c++
 #include "bluetoothAttack.h" //header que l'on va créer
 
 int main(int argc, char ** argv)
@@ -50,7 +50,7 @@ int main(int argc, char ** argv)
 }
 ```
 Toujours dans src j'ajoute bluetoothAttack.h :
-```
+```c++
 #ifndef BLUETOOTH_H 
 #define BLUETOOTH_H
 
@@ -63,7 +63,7 @@ Toujours dans src j'ajoute bluetoothAttack.h :
 ```
 Tout le code ce trouvera désormais dans src.<br/>
 Je retourne dans le répertoire  bluetoothAttack. Je crée le fichier Makefile tel que
-```
+```Makefile
 CC=g++
 CFLAGS=-g -c -Wall -Wextra -ansi -std=c++11 -Wno-unused-parameter -Wno-unused-function
 LDFLAGS= -g
@@ -93,7 +93,7 @@ clean:
 ```
 Voila on a fini créer la nouvelle rubrique, maintenant il faut la faire connaître à Bramble et l'ajouter dans le menu principal.
 Pour cela je retourne dans le répertoire Bramble et j'édite le fichier Makefile : 
-```
+```Makefile
 [...]
 # if you add your own script add DIR.. and add it to $(EXEc) and clean instruction
 DIR=steganography
@@ -144,7 +144,7 @@ clean:
 [..]
 ```
 Pour finir on édite conf/menu.txt qui est le menu d'accueil en ajoutant : 
-```
+```xml
 <name="11 bluetooth attack" src="./bluetoothAttack" path="bluetoothAttack/bluetoothAttack">
 ```
 _Veillez à ne pas laisser de lignes vide à la fin du fichier._<br/>
@@ -161,17 +161,22 @@ Pour commencer je vais dans le répertoire de la catégorie dans lequel je souha
 Je vais maintenant dans le répertoire `conf` et j'ouvre le fichier `menu.txt`. <br/>
 _Veillez à ne pas laisser de lignes vide à la fin du fichier._<br/>
 J'ajoute  la ligne : 
-`<name="numéro_fonctionnalité nom_fonctionnalité" src="./nom_executable paramètre"`
+```xml
+<name="numéro_fonctionnalité nom_fonctionnalité" src="./nom_executable paramètre"
+```
 * Si j'ai ajouter ma fonctionnalité directement dans `wifiJammer/src/wifiJammer.cpp` accessible avec le paramètre -c<br/>
-`<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">` 
+```xml
+<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">
+```
 * Si j'ai ajouté ma fonctionnalité dans un nouveau fichier, dans ce cas je n'oublie pas de configurer le Makefile, puis je fais :  
-`<name=" 4 jamm only camera" src="./jammCamera" path="repertoireFonctionnalité/jammCamera">` 
-
+```xml
+<name=" 4 jamm only camera" src="./jammCamera" path="repertoireFonctionnalité/jammCamera">
+```
 
 #### 2. mon code est en python ou autre langage qui nécessite l'appelle d'un interpréteur pour l’exécution.
 
 J'ouvre src puis je cherche un fichier nommé nom_catégorie.cpp, je trouve wifiJammer.cpp. Celui-ci contient : 
-```
+```c++
 #include "wifiJammer.h"
 
 int main(int argc, char ** argv)
@@ -199,14 +204,16 @@ int main(int argc, char ** argv)
 ```
 Le bloc `if(argc<2) {...}` permet de lancer le menu de la catégorie cela ne nous intéresse pas pour le moment. La seconde condition permet de lancer le Spoofer ARP. Je veux aussi lancer ma fonctionnalité donc je m'inspire de ce bloc de condition.
 J'ajoute donc à la fin du fichier wifiJammer.cpp les lignes suivantes : 
-```
+```c++
     if (strcmp(argv[1],"-c")==0) {
       char *arg[]= { "sudo", "python", "./python/jammCamera.py", NULL };
       launch(arg,"/usr/bin/sudo");
     }
 ```
 Maintenant il me suffit de rajouter dans `wifiJammer/conf/menu.txt` : <br/>
-`<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">`<br/>
+```xml
+<name=" 4 jamm only camera" src="./wifiJammer -c" path="wifiJammer/wifiJammer">
+```
 _Veillez à ne pas laisser de lignes vide à la fin du fichier._<br/>
 
 ## <a name='addAnOptionalFeature'></a>Ajouter une fonctionnalité optionnelle

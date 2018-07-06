@@ -1,6 +1,7 @@
 **English**
 - [[Home|Home-(EN)]]
 - [[Features|Features-(EN)]]
+- [[Styleguide|Styleguide-(EN)]]
 
 **Français**
 - [[Accueil|Home-(FR)]]

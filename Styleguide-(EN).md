@@ -25,3 +25,12 @@
     * :deciduous_tree: `:deciduous_tree:` when adding a category
     * :chestnut: `:chestnut:` when adding a feature
     * :lollipop: `:lollipop:` when improving the user interface
+
+### Color in Bramble
+Some colors are used in Bramble and they have a sens : 
+* _red_ : error or important warning
+* _green_ : success
+* _yellow_ : be carefull
+* _blue_ : information
+* _big_ : important
+* _reverse_ : selected item

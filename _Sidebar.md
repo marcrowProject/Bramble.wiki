@@ -12,4 +12,4 @@
 - [[Mise en garde|Admonition-(FR)]]
 - [[Nouvelles fonctionnalités|New features-(FR)]]
 - [[Tutoriels|How to-(FR)]]
-- [[Guide de style|Styleguide-(EN)]]
+- [[Guide de style|Styleguide-(FR)]]

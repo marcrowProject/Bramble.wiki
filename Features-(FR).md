@@ -29,7 +29,7 @@ Si nous avons remarqué des risques potentiels pour nos données ci-dessus il ex
 
 ## <a name='network'></a>Attaque réseau
 
-Différent types d'attaques réseau existent. Les principales utilisées ici sont le [_sniffing_](https://fr.wikipedia.org/wiki/Analyseur_de_paquets), les attaques [_DOS_ ](https://fr.wikipedia.org/wiki/Attaque_par_d%C3%A9ni_de_service)(Denial of Service) et le [_phishing_](https://fr.wikipedia.org/wiki/Hame%C3%A7onnage). Attention, pour rester dans le cadre de la loi vous devez utiliser ces outils uniquement sur votre réseau et vos propres machines. Dans le cas contraire nous ne nous tenons aucunement responsable de votre utilisation de BrambleS
+Différent types d'attaques réseau existent. Les principales utilisées ici sont le [_sniffing_](https://fr.wikipedia.org/wiki/Analyseur_de_paquets), les attaques [_DOS_ ](https://fr.wikipedia.org/wiki/Attaque_par_d%C3%A9ni_de_service)(Denial of Service) et le [_phishing_](https://fr.wikipedia.org/wiki/Hame%C3%A7onnage). Attention, pour rester dans le cadre de la loi vous devez utiliser ces outils uniquement sur votre réseau, vos propres machines, vos propres données. Nous ne nous tenons aucunement responsable de votre utilisation de BrambleS
 
 1. Vous voulez savoir quels sont les sites visités par les appareils connectés sur le réseau, parce que par exemple vous vous souciez de ce que font vos enfant sur le net. Bramble vous permet de récupérer ce genre d'information sans avoir à manipuler le PC de votre enfant et ce dernier ne pourra donc pas s'en rendre compte.
 

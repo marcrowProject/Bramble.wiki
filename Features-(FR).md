@@ -2,7 +2,7 @@
 
 On peut décomposer les fonctionnalités en trois grandes catégories : 
 * [Récupération de données](#data1)
-* [Protection des données](#data2)
+* [Protection de données](#data2)
 * [Attaque réseau](#network)
 
 Ces fonctionnalités vous donnes des solutions, clefs en main, pour comprendre le hacking, ses dangers et s'en protéger.
@@ -17,7 +17,7 @@ Ces fonctionnalités vous donnes des solutions, clefs en main, pour comprendre l
 
 2. Dans la rubrique [_forensic_](https://fr.wikipedia.org/wiki/Informatique_l%C3%A9gale) se trouve une fonctionnalité permettant de récupérer des fichiers supprimés sur des périphériques de stockages externes (clé USB, disque dur externe). Vous vous rendrez compte de toutes les données sensibles que vous pensez supprimées mais qui restent encore accessibles. Comme pour le _key cloner_ l'outil permet de sélectionner le(s) type(s) de fichier à récupérer.
 
-## <a name='data2'></a>Protection des données
+## <a name='data2'></a>Protection de données
 
 Si nous avons remarqué des risques potentiels pour nos données ci-dessus il existe des solutions efficaces pour se protéger.
 

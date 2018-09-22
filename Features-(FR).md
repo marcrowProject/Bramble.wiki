@@ -13,7 +13,7 @@ Ces fonctionnalités vous donnes des solutions, clefs en main, pour comprendre l
 
 ## <a name='data1'></a>Récupération de données
 
-1. L'outil _key cloner_ intégré à Bramble vous permet de copier le contenu d'un périphérique de stockage USB en allant directement chercher tous les types de fichiers voulus (PDF, images, word, powerpoint). Outil qui devient redoutable couplé à la portabilité de Bramble. Vous comprendrez rapidement l'importance de ne pas laisser ses clés USB trainées.
+1. L'outil _key cloner_ intégré à Bramble vous permet de copier le contenu d'un périphérique de stockage USB en allant directement chercher tous les types de fichiers voulus (PDF, images, word, powerpoint). Outil qui devient redoutable couplé à la portabilité de Bramble. Vous comprendrez rapidement l'importance de ne pas laisser ses clés USB traîner.
 
 2. Dans la rubrique [_forensic_](https://fr.wikipedia.org/wiki/Informatique_l%C3%A9gale) se trouve une fonctionnalité permettant de récupérer des fichiers supprimés sur des périphériques de stockages externes (clé USB, disque dur externe). Vous vous rendrez compte de toutes les données sensibles que vous pensez supprimées mais qui restent encore accessibles. Comme pour le _key cloner_ l'outil permet de sélectionner le(s) type(s) de fichier à récupérer.
 
